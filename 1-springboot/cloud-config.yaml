@@ -12,7 +12,7 @@ runcmd:
     set -euo pipefail
 
     # 1. Run concierge to install snaps and set up Juju credentials
-    sudo concierge prepare -p k8s --charmcraft-channel latest/edge
+    sudo concierge prepare -p k8s --charmcraft-channel latest/edge --extra-snaps astral-uv
 
     # 2. Wait for Kubernetes cluster readiness and configure load balancer IP
     sudo k8s status --wait-ready
